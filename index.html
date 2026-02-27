@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Cinematic Prompt Generator</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f0f0f;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: #1a1a1a;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 0 20px rgba(0,255,200,0.2);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+select, button, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+}
+
+button {
+  background: #00ffc8;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+textarea {
+  height: 180px;
+  background: #111;
+  color: white;
+  resize: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>AI Cinematic Prompt Generator</h1>
+
+<select id="product">
+  <option>Perfume</option>
+  <option>Real Estate</option>
+  <option>Tea / Food</option>
+  <option>Tech Gadget</option>
+  <option>Clothing Brand</option>
+  <option>Skincare</option>
+</select>
+
+<select id="mood">
+  <option>Luxury</option>
+  <option>Emotional</option>
+  <option>Bold & Powerful</option>
+  <option>Minimal</option>
+  <option>Dark Cinematic</option>
+  <option>Warm & Trustworthy</option>
+</select>
+
+<select id="duration">
+  <option>15 sec</option>
+  <option>30 sec</option>
+  <option>45-60 sec</option>
+</select>
+
+<select id="platform">
+  <option>Instagram Reel</option>
+  <option>YouTube Short</option>
+  <option>Facebook Ad</option>
+  <option>TikTok</option>
+</select>
+
+<button onclick="generatePrompt()">Generate Prompt</button>
+<button onclick="copyPrompt()">Copy to Clipboard</button>
+
+<textarea id="output" placeholder="Your cinematic prompt will appear here..."></textarea>
+
+</div>
+
+<script>
+function generatePrompt() {
+  let product = document.getElementById("product").value;
+  let mood = document.getElementById("mood").value;
+  let duration = document.getElementById("duration").value;
+  let platform = document.getElementById("platform").value;
+
+  let lighting = "";
+  let camera = "";
+  let environment = "";
+
+  if (mood === "Luxury") {
+    lighting = "golden rim lighting with glossy reflections";
+    camera = "slow cinematic dolly-in";
+    environment = "black marble luxury background";
+  } 
+  else if (mood === "Emotional") {
+    lighting = "soft warm natural light with subtle lens flare";
+    camera = "slow smooth zoom";
+    environment = "realistic lifestyle environment";
+  } 
+  else if (mood === "Bold & Powerful") {
+    lighting = "high contrast dramatic lighting";
+    camera = "fast cinematic cuts";
+    environment = "dark high energy commercial setting";
+  } 
+  else if (mood === "Minimal") {
+    lighting = "soft studio lighting";
+    camera = "simple steady movement";
+    environment = "clean neutral background";
+  } 
+  else if (mood === "Dark Cinematic") {
+    lighting = "low key moody lighting with volumetric fog";
+    camera = "dramatic side tracking shot";
+    environment = "dark cinematic atmosphere";
+  } 
+  else {
+    lighting = "soft daylight tones";
+    camera = "smooth steady camera movement";
+    environment = "friendly natural setting";
+  }
+
+  let prompt = `
+Ultra-premium cinematic advertisement of a ${product}.
+
+Scene styled in a ${mood} atmosphere.
+Lighting: ${lighting}.
+Camera movement: ${camera}.
+Environment: ${environment}.
+
+Duration: ${duration}.
+Platform optimization: ${platform}, vertical 9:16 format.
+
+High resolution 4K, commercial grade, ultra realistic, premium brand aesthetic, sharp hero product focus.
+`;
+
+  document.getElementById("output").value = prompt;
+}
+
+function copyPrompt() {
+  let text = document.getElementById("output");
+  text.select();
+  document.execCommand("copy");
+  alert("Prompt copied!");
+}
+</script>
+
+</body>
+</html>
